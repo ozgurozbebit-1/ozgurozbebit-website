@@ -30,6 +30,18 @@
   <!-- SITE_HOME_START -->
     <script type="application/json" id="site-home-data">{"eyebrow":"Erişkin psikiyatrisi","heroTitle":"Mahremiyeti önemseyen, bilimsel ve insani psikiyatrik destek.","heroDescription":"Ruhsal zorlanmaları anlamak, güvenli bir değerlendirme yapmak ve kişiye uygun bir tedavi planı oluşturmak için yapılandırılmış psikiyatri görüşmeleri.","appointmentButton":"Randevu Al","servicesButton":"Çalışma Alanları","approachTitle":"Önce anlamak, sonra birlikte yol haritası oluşturmak.","approachDescription":"Psikiyatrik değerlendirme; belirtileri, yaşam öyküsünü, ilişkileri, bedensel sağlığı ve mevcut koşulları birlikte ele alır. Görüşmelerde tanı, tedavi seçenekleri, ilaç kullanımı, psikoterapi ihtiyacı ve takip planı açık ve anlaşılır biçimde değerlendirilir.","processTitle":"Net, sakin ve takip edilebilir bir süreç.","processDescription":"İlk değerlendirmeden düzenli takibe kadar süreç açık, anlaşılır ve kişiye özel biçimde planlanır."}</script>
     <!-- SITE_HOME_END -->
+  <style>
+      .hero > .hero-moxo-card{position:absolute;right:clamp(28px,5vw,80px);bottom:clamp(55px,9vh,105px);z-index:2;box-sizing:border-box;width:min(350px,29vw);display:flex;align-items:center;gap:14px;padding:15px 17px;background:rgba(255,253,248,.95);border:1px solid rgba(255,255,255,.75);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.15);color:#253f37;text-decoration:none;transition:background .18s,box-shadow .18s}
+      .hero-moxo-wordmark{flex:none;font:800 clamp(25px,2.4vw,36px)/1 Arial,sans-serif;letter-spacing:-.04em;color:#52605c}
+      .hero-moxo-wordmark span{color:#df862e}
+      .hero-moxo-copy{display:grid;gap:4px;min-width:0;font-size:12px;line-height:1.4;color:#52605c}
+      .hero-moxo-copy strong{font-size:15px;color:#253f37}
+      .hero-moxo-copy small{font-size:12px;font-weight:700;color:#17665f}
+      .hero > .hero-moxo-card:hover,.hero > .hero-moxo-card:focus-visible{background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.24)}
+      .hero > .hero-moxo-card:focus-visible{outline:3px solid #df862e;outline-offset:3px}
+      @media(max-width:1199px){.hero > .hero-moxo-card{position:relative;right:auto;bottom:auto;width:min(350px,100%);margin-top:22px;justify-self:start;align-self:start}}
+      @media(max-width:580px){.hero > .hero-moxo-card{gap:12px;padding:12px 14px;margin-top:18px}.hero-moxo-wordmark{font-size:28px}}
+    </style>
   </head>
   <body>
     <header class="site-header" data-header>
@@ -91,17 +103,9 @@
             <a class="button secondary" href="/#alanlar" data-home-text="servicesButton">Çalışma Alanları</a>
           </div>
         </div>
-      </section>
-
-      <section class="home-test-center band" id="moxo" aria-labelledby="moxo-baslik">
-        <a class="test-card-modern" href="/moxo-dikkat-testi/" style="display:flex;flex-wrap:wrap;align-items:center;gap:clamp(16px,4vw,40px);padding:clamp(20px,4vw,36px);background:linear-gradient(110deg,#fffdf8,#eaf5f1);border:1px solid #dce7df;border-radius:18px;text-decoration:none">
-          <div aria-label="MOXO" style="font-family:Arial,sans-serif;font-size:clamp(42px,7vw,72px);font-weight:800;letter-spacing:.025em;color:#52605c;line-height:1.2;flex:0 0 auto">MO<span style="display:inline;color:#df862e;font:inherit;background:none;padding:0">X</span>O</div>
-          <div style="flex:1 1 260px;min-width:0">
-            <p class="eyebrow">Klinik dikkat değerlendirmesi</p>
-            <h2 id="moxo-baslik">MOXO Dikkat Testi</h2>
-            <p>Dikkat, zamanlama, dürtüsellik ve hiperaktivite alanlarını değerlendiren bilgisayar tabanlı test. Muayenehanede sertifikalı uygulayıcı tarafından uygulanır; tek başına tanı koymaz.</p>
-            <small>Testin uygulanışı ve sık sorulan sorular →</small>
-          </div>
+        <a id="moxo" class="hero-moxo-card" href="/moxo-dikkat-testi/" aria-label="MOXO dikkat testi hakkında bilgi">
+          <span class="hero-moxo-wordmark" aria-hidden="true">MO<span>X</span>O</span>
+          <span class="hero-moxo-copy"><strong>MOXO Dikkat Testi</strong><span>Dikkat ve davranış performansı değerlendirmesi</span><small>Test hakkında bilgi →</small></span>
         </a>
       </section>
 
