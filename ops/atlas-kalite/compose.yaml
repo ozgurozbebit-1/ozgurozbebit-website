@@ -6,6 +6,8 @@ services:
       WC_FEEDBACK_SECRET: "${WC_FEEDBACK_SECRET:?required}"
       WC_ADMIN_PASSWORD: "${WC_ADMIN_PASSWORD:?required}"
       WC_ADMIN_ORIGINS: "${WC_ADMIN_ORIGINS:-http://localhost:8784,http://127.0.0.1:8784}"
+      WC_TELEGRAM_BOT_TOKEN: "${WC_TELEGRAM_BOT_TOKEN:-}"
+      WC_TELEGRAM_CHAT_ID: "${WC_TELEGRAM_CHAT_ID:-}"
     ports:
       - "127.0.0.1:8783:8080"
       - "127.0.0.1:8784:8081"
