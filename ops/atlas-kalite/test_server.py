@@ -67,7 +67,7 @@ class AlertTests(unittest.TestCase):
         b["note"]="=1+1"
         server.save(server.validate(b))
         result=server.export_csv(90)
-        self.assertTrue(result.startswith("\\ufeff"))
+        self.assertTrue(result.startswith(chr(0xfeff)))
         self.assertIn("'=1+1",result)
     def test_purge(self):
         server.save(server.validate(self.payload(2)))
