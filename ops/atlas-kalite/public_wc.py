@@ -27,9 +27,10 @@ def make_handler(validate, save, origin, root=ROOT):
             self.wfile.write(data)
         def do_GET(self):
             # Funnel versions may preserve or strip the selected mount prefix.
-            if self.path in (PREFIX,PREFIX+"/","/"):
+            path=self.path.partition("?")[0]
+            if path in (PREFIX,PREFIX+"/","/"):
                 return self.reply(200,(root/"wc.html").read_bytes(),"text/html; charset=utf-8")
-            if self.path in (PREFIX+"/logo.png","/logo.png"):
+            if path in (PREFIX+"/logo.png","/logo.png"):
                 return self.reply(200,(root/"logo.png").read_bytes(),"image/png")
             return self.reply(404)
         def do_POST(self):
