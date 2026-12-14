@@ -1,0 +1,20 @@
+services:
+  atlas-kalite:
+    build: .
+    restart: unless-stopped
+    environment:
+      WC_FEEDBACK_SECRET: "${WC_FEEDBACK_SECRET:?required}"
+      WC_ADMIN_PASSWORD: "${WC_ADMIN_PASSWORD:?required}"
+      WC_ADMIN_ORIGINS: "${WC_ADMIN_ORIGINS:-http://localhost:8784,http://127.0.0.1:8784}"
+    ports:
+      - "127.0.0.1:8783:8080"
+      - "127.0.0.1:8784:8081"
+    volumes:
+      - feedback:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp]
+volumes:
+  feedback:
