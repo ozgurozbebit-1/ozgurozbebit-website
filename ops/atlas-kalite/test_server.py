@@ -38,6 +38,37 @@ class AlertTests(unittest.TestCase):
         self.assertTrue(server.alert_once(lambda:True,now+61))
         self.assertFalse(server.alert_once(lambda:True,now+62))
         self.assertEqual(self.counts(),(1,1))
+    def test_dashboard_priority_and_escaping(self):
+        b=self.payload(2)
+        b["note"]="<script>alert(1)</script>"
+        server.save(server.validate(b))
+        server.save(server.validate(self.payload(5)))
+        page=server.dashboard(90,"open")
+        self.assertIn("ATLAS KALİTE 2.0",page)
+        self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;",page)
+        self.assertNotIn("<script>alert(1)</script>",page)
+        self.assertIn("Geri bildirimler · 1",page)
+        self.assertIn("TSİ",page)
+        with server.db() as c:
+            c.execute("UPDATE feedback SET resolved=1 WHERE id=?",(b["id"],))
+        self.assertIn("Geri bildirimler · 0",server.dashboard(90,"open"))
+        self.assertIn("Geri bildirimler · 1",server.dashboard(90,"resolved"))
+    def test_dashboard_empty_and_period(self):
+        self.assertIn("Henüz değerlendirme yok.",server.dashboard(7))
+        b=self.payload(4)
+        server.save(server.validate(b))
+        with server.db() as c:
+            c.execute("UPDATE feedback SET created=? WHERE id=?",(int(time.time())-10*86400,b["id"]))
+        self.assertEqual(len(server.period_rows(7)),0)
+        self.assertEqual(len(server.period_rows(30)),1)
+        self.assertEqual(server.date_tr(0),"01.01.1970 03:00")
+    def test_csv_formula_escaping(self):
+        b=self.payload()
+        b["note"]="=1+1"
+        server.save(server.validate(b))
+        result=server.export_csv(90)
+        self.assertTrue(result.startswith("\\ufeff"))
+        self.assertIn("'=1+1",result)
     def test_purge(self):
         server.save(server.validate(self.payload(2)))
         with server.db() as c:
