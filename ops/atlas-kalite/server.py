@@ -137,6 +137,12 @@ def serve():
             except sqlite3.Error:pass
     threading.Thread(target=cleaner,daemon=True).start()
     if BOT_TOKEN: threading.Thread(target=alert_worker,daemon=True).start()
+    public_origin=os.environ.get("WC_PUBLIC_ORIGIN","")
+    if public_origin:
+        if not re.fullmatch(r"https://[a-zA-Z0-9.-]+(?::[0-9]+)?",public_origin): raise SystemExit("Configure HTTPS public origin")
+        from public_wc import make_handler
+        public=ThreadingHTTPServer(("0.0.0.0",8082),make_handler(validate,save,public_origin))
+        threading.Thread(target=public.serve_forever,daemon=True).start()
     admin=ThreadingHTTPServer(("0.0.0.0",8081),Handler)
     threading.Thread(target=admin.serve_forever,daemon=True).start()
     ThreadingHTTPServer(("0.0.0.0",8080),Handler).serve_forever()
