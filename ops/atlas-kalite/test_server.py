@@ -1,4 +1,6 @@
-import tempfile, unittest, uuid, time
+import tempfile, unittest, uuid, time, threading, http.client, json
+from http.server import ThreadingHTTPServer
+from public_wc import make_handler
 from pathlib import Path
 import server
 class AlertTests(unittest.TestCase):
@@ -43,5 +45,41 @@ class AlertTests(unittest.TestCase):
             c.execute("UPDATE alerts SET created=0")
         server.purge()
         self.assertEqual(self.counts(),(0,0))
+class PublicTests(unittest.TestCase):
+    def setUp(self):
+        self.dir=tempfile.TemporaryDirectory()
+        root=Path(self.dir.name)
+        (root/"wc.html").write_text("form")
+        (root/"logo.png").write_bytes(b"logo")
+        self.received=[]
+        self.http=ThreadingHTTPServer(("127.0.0.1",0),make_handler(server.validate,lambda b:self.received.append(b) is None,"https://example.test",root))
+        self.t=threading.Thread(target=self.http.serve_forever,daemon=True)
+        self.t.start()
+    def tearDown(self):
+        self.http.shutdown()
+        self.http.server_close()
+        self.t.join()
+        self.dir.cleanup()
+    def request(self,method,path,body=None,headers=None):
+        c=http.client.HTTPConnection("127.0.0.1",self.http.server_port,timeout=4)
+        try:
+            c.request(method,path,body,headers or {})
+            r=c.getresponse()
+            return r.status,r.read()
+        finally:c.close()
+    def test_public_routes(self):
+        self.assertEqual(self.request("GET","/geri-bildirim/wc/"),(200,b"form"))
+        self.assertEqual(self.request("GET","/geri-bildirim/wc/logo.png"),(200,b"logo"))
+        for path in ("/ingest","/resolve","/health","/geri-bildirim/wc/resolve","/geri-bildirim/wc/../"):
+            self.assertEqual(self.request("GET",path)[0],404)
+            self.assertEqual(self.request("POST",path)[0],404)
+    def test_submission(self):
+        b=json.dumps({"id":str(uuid.uuid4()),"ratings":dict.fromkeys(server.KEYS,4),"urgent":False,"note":""})
+        headers={"Content-Type":"application/json","Origin":"https://example.test"}
+        self.assertEqual(self.request("POST","/geri-bildirim/wc/submit",b,headers)[0],200)
+        self.assertEqual(self.request("POST","/submit",b,{"Content-Type":"application/json"})[0],403)
+        self.assertEqual(self.request("POST","/submit","bad",headers)[0],400)
+        self.assertEqual(self.request("POST","/submit","x"*4097,headers)[0],413)
+        self.assertEqual(len(self.received),1)
 if __name__=="__main__":
     unittest.main()
