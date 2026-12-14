@@ -70,6 +70,10 @@ class PublicTests(unittest.TestCase):
     def test_public_routes(self):
         self.assertEqual(self.request("GET","/geri-bildirim/wc/"),(200,b"form"))
         self.assertEqual(self.request("GET","/geri-bildirim/wc/logo.png"),(200,b"logo"))
+        self.assertEqual(self.request("GET","/geri-bildirim/wc/?utm_source=chatgpt.com"),(200,b"form"))
+        self.assertEqual(self.request("GET","/?utm_source=chatgpt.com"),(200,b"form"))
+        self.assertEqual(self.request("GET","/logo.png?v=1"),(200,b"logo"))
+        self.assertEqual(self.request("GET","/resolve?utm_source=chatgpt.com")[0],404)
         for path in ("/ingest","/resolve","/health","/geri-bildirim/wc/resolve","/geri-bildirim/wc/../"):
             self.assertEqual(self.request("GET",path)[0],404)
             self.assertEqual(self.request("POST",path)[0],404)
