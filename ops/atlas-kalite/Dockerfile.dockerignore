@@ -1,0 +1,10 @@
+**
+!ops/
+!ops/atlas-kalite/
+!ops/atlas-kalite/server.py
+!ops/atlas-kalite/public_wc.py
+!geri-bildirim/
+!geri-bildirim/wc/
+!geri-bildirim/wc/index.html
+!assets/
+!assets/logo2.png
